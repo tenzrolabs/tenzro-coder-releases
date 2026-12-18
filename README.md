@@ -1,49 +1,37 @@
 # Tenzro Coder releases
 
-Downloads of Tenzro Coder, the coding agent from Tenzro Labs that runs in your terminal. Website and docs: https://coder.tenzro.xyz
+Download [Tenzro Coder](https://coder.tenzro.xyz), the terminal coding agent from Tenzro Labs. See the [installation guide and checksums](https://coder.tenzro.xyz/install) and [release notes](https://github.com/tenzrolabs/tenzro-coder-releases/releases).
 
 ## Install
 
-The installers pick the right download, check its checksum and put `tenzro-coder` on your PATH:
-
-| | |
-|---|---|
+| System | Command |
+| --- | --- |
 | macOS and Linux | `curl -fsSL https://coder.tenzro.xyz/install.sh \| sh` |
-| Windows (PowerShell) | `irm https://coder.tenzro.xyz/install.ps1 \| iex` |
-| npm | `npm i -g @tenzrolabs/coder` |
+| Windows PowerShell | `irm https://coder.tenzro.xyz/install.ps1 \| iex` |
 | Homebrew | `brew install tenzro/tap/tenzro-coder` |
 
-Then run `tenzro-coder` in your project folder. The first run signs you in with your tenzro.xyz account in the browser.
+Open a project folder and run `tenzro-coder`. Sign in with your Tenzro account. Use `/rungs` to see your available models or start with `tenzro-coder --keep-inside` to exclude external frontier calls. Run `tenzro-coder doctor` to check the installation.
 
-## Downloads
+## Manual downloads
 
-Each release has one archive per computer, each with a `.sha256` file:
+Each [release](https://github.com/tenzrolabs/tenzro-coder-releases/releases/latest) includes SHA-256 files for the downloads. Choose the suffix that matches your computer.
 
-| File | Computer |
-|---|---|
-| `tenzro-coder-<version>-aarch64-apple-darwin.tar.gz` | macOS, Apple silicon |
-| `tenzro-coder-<version>-x86_64-apple-darwin.tar.gz` | macOS, Intel |
-| `tenzro-coder-<version>-aarch64-unknown-linux-musl.tar.gz` | Linux, arm64 |
-| `tenzro-coder-<version>-x86_64-unknown-linux-musl.tar.gz` | Linux, x64 |
-| `tenzro-coder-<version>-x86_64-pc-windows-msvc.zip` | Windows, x64 |
+| File suffix | System |
+| --- | --- |
+| `universal-apple-darwin.dmg` | Mac disk image for Apple silicon and Intel |
+| `aarch64-apple-darwin.tar.gz` | Mac with Apple silicon |
+| `x86_64-apple-darwin.tar.gz` | Mac with Intel |
+| `aarch64-unknown-linux-musl.tar.gz` | Linux ARM64 |
+| `x86_64-unknown-linux-musl.tar.gz` | Linux x64 |
+| `x86_64-pc-windows-msvc.zip` | Windows x64 |
 
-Each archive holds the `tenzro-coder` program, `README.md` and `LICENSE`. The Linux programs are static and run on any distribution. The macOS programs are signed by Praecise LTD and notarized by Apple.
+Compare the download with the digest on the installation page. Use `shasum -a 256 -c <filename>.sha256` on macOS, `sha256sum -c <filename>.sha256` on Linux or `Get-FileHash <filename> -Algorithm SHA256` in PowerShell.
 
-## Check a download
+For a manual install, keep `route-verify.mjs` beside the program and add the folder to your PATH. Offline receipt verification requires Node.js 20 or newer. Keep the `tenzro-coder-resources` folder alongside the Windows executable. The Windows build is unsigned. The macOS executables are signed by Praecise LTD and notarized by Apple.
 
-```
-shasum -a 256 -c tenzro-coder-<version>-<target>.tar.gz.sha256
-```
+## Support
 
-On Windows: `Get-FileHash tenzro-coder-<version>-x86_64-pc-windows-msvc.zip` and compare with the `.sha256` file.
-
-## Installing by hand
-
-Unpack the archive and put `tenzro-coder` in a folder on your PATH, such as `~/.local/bin`. `tenzro-coder doctor` checks the install and warns if another copy is earlier on your PATH.
-
-## Issues
-
-Report problems in the issues of this repository. Changelog: https://coder.tenzro.xyz/changelog
+See the [documentation](https://coder.tenzro.xyz/docs) or open an issue here. Remove credentials, private prompts and workspace data before posting.
 
 ## Licence
 
